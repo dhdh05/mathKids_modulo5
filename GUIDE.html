@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hướng Dẫn - Toán Vui Vẻ</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #2C3E50;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #FF6B6B;
+            margin-bottom: 30px;
+            text-align: center;
+            font-size: 2.5rem;
+        }
+
+        h2 {
+            color: #667eea;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+            background: #f7f9fc;
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 5px solid #FF6B6B;
+        }
+
+        .code-block {
+            background: #2C3E50;
+            color: #fff;
+            padding: 15px;
+            border-radius: 10px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+
+        .example {
+            background: #E8F4F8;
+            border-left: 4px solid #4ECDC4;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        .step {
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 10px;
+            border: 2px solid #FFE66D;
+        }
+
+        .step strong {
+            color: #FF6B6B;
+        }
+
+        ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        li {
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #FF6B6B 0%, #FF8787 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: transform 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .tip {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        .warning {
+            background: #f8d7da;
+            border-left: 4px solid #dc3545;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        .success {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+
+        table th, table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        table th {
+            background: #667eea;
+            color: white;
+            font-weight: bold;
+        }
+
+        table tr:hover {
+            background: #f7f9fc;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-top: 5px solid #FF6B6B;
+        }
+
+        .card h3 {
+            color: #FF6B6B;
+            margin-bottom: 10px;
+        }
+
+        .toc {
+            background: #f7f9fc;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .toc h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .toc ul {
+            margin: 0;
+        }
+
+        .toc a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .toc a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎓 Toán Vui Vẻ - Hướng Dẫn Chi Tiết</h1>
+
+        <div class="toc">
+            <h3>📑 Mục Lục</h3>
+            <ul>
+                <li><a href="#overview">📌 Tổng Quan Ứng Dụng</a></li>
+                <li><a href="#youtube">📺 Hướng Dẫn Nhúng Video YouTube</a></li>
+                <li><a href="#files">📄 Hướng Dẫn Thêm Tài Liệu Đính Kèm</a></li>
+                <li><a href="#games">🎮 Hướng Dẫn Nhúng Trò Chơi</a></li>
+                <li><a href="#customize">🎨 Tuỳ Chỉnh Giao Diện</a></li>
+                <li><a href="#faq">❓ Câu Hỏi Thường Gặp</a></li>
+                <li><a href="#resources">🔗 Các Tài Nguyên Hữu Ích</a></li>
+            </ul>
+        </div>
+
+        <div id="overview" class="section">
+            <h2>📌 Tổng Quan Ứng Dụng</h2>
+            <p>Ứng dụng "Toán Vui Vẻ" là nền tảng học toán trực tuyến dành cho trẻ em, với 3 loại người dùng:</p>
+            
+            <div class="grid">
+                <div class="card">
+                    <h3>👨‍💼 Admin</h3>
+                    <ul>
+                        <li>Quản lý người dùng</li>
+                        <li>Quản lý nội dung</li>
+                        <li>Xem báo cáo thống kê</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>👨‍🏫 Giáo Viên</h3>
+                    <ul>
+                        <li>Tạo bài giảng</li>
+                        <li>Nhúng video YouTube</li>
+                        <li>Thêm tài liệu đính kèm</li>
+                        <li>Theo dõi học sinh</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>👧 Học Sinh</h3>
+                    <ul>
+                        <li>Xem bài giảng</li>
+                        <li>Chơi trò chơi</li>
+                        <li>Xem tiến độ</li>
+                        <li>Tải tài liệu</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div id="youtube" class="section">
+            <h2>📺 Hướng Dẫn Nhúng Video YouTube</h2>
+            
+            <h3>Bước 1️⃣: Tìm Video ID</h3>
+            <p>Video YouTube có URL như sau:</p>
+            <div class="code-block">
+https://www.youtube.com/watch?v=<strong>dQw4w9WgXcQ</strong>
+            </div>
+            <p>Video ID là phần <strong>sau dấu =</strong>: <code>dQw4w9WgXcQ</code></p>
+
+            <div class="tip">
+                <strong>💡 Mẹo:</strong> Sao chép video ID, không phải URL đầy đủ!
+            </div>
+
+            <h3>Bước 2️⃣: Nhập vào Ứng Dụng</h3>
+            <ol class="step">
+                <li><strong>Đăng nhập</strong> với tư cách <strong>Giáo Viên</strong></li>
+                <li>Vào tab <strong>"Giảng Dạy"</strong> → <strong>"Tạo Bài Giảng Mới"</strong></li>
+                <li>Tìm trường <strong>"Nhúng Video YouTube"</strong></li>
+                <li>Nhập <code>dQw4w9WgXcQ</code> (chỉ Video ID)</li>
+                <li>Nhấn <strong>"Xem Trước"</strong> để kiểm tra</li>
+            </ol>
+
+            <h3>Bước 3️⃣: Kết Quả</h3>
+            <p>Video sẽ được nhúng từ:</p>
+            <div class="code-block">
+https://www.youtube.com/embed/dQw4w9WgXcQ
+            </div>
+
+            <h3>📚 Một Số Nguồn Video Toán</h3>
+            <table>
+                <tr>
+                    <th>Website</th>
+                    <th>Nội Dung</th>
+                    <th>Link</th>
+                </tr>
+                <tr>
+                    <td>Khan Academy</td>
+                    <td>Bài giảng toán chi tiết</td>
+                    <td><a href="https://www.youtube.com/@khanacademy">YouTube Khan Academy</a></td>
+                </tr>
+                <tr>
+                    <td>Toán Vui Vẻ</td>
+                    <td>Toán cho trẻ</td>
+                    <td>Tìm trên YouTube</td>
+                </tr>
+                <tr>
+                    <td>Math Antics</td>
+                    <td>Toán tiếng Anh</td>
+                    <td><a href="https://www.youtube.com/channel/UCF7y2dDmlJ3BJgFjF2nMhbg">YouTube Math Antics</a></td>
+                </tr>
+            </table>
+
+            <div class="success">
+                <strong>✅ Hoàn Thành:</strong> Video YouTube đã được nhúng thành công!
+            </div>
+        </div>
+
+        <div id="files" class="section">
+            <h2>📄 Hướng Dẫn Thêm Tài Liệu Đính Kèm</h2>
+
+            <h3>Loại File Hỗ Trợ</h3>
+            <ul>
+                <li>📕 <strong>PDF</strong> (.pdf)</li>
+                <li>📘 <strong>Word</strong> (.docx, .doc)</li>
+                <li>📗 <strong>PowerPoint</strong> (.pptx, .ppt)</li>
+            </ul>
+
+            <h3>Bước 1️⃣: Chuẩn Bị File</h3>
+            <p>Đặt file tài liệu vào thư mục <code>assets/</code>:</p>
+            <div class="code-block">
+math-learning-app/
+├── index.html
+├── css/
+├── js/
+├── assets/           ← Đặt file ở đây
+│   ├── lesson1.pdf
+│   ├── lesson2.pptx
+│   └── lesson3.docx
+└── README.md
+            </div>
+
+            <h3>Bước 2️⃣: Nhập Đường Dẫn</h3>
+            <p>Khi tạo bài giảng, nhập đường dẫn file:</p>
+            <div class="code-block">
+assets/lesson1.pdf
+assets/slide.pptx
+assets/document.docx
+            </div>
+
+            <div class="warning">
+                <strong>⚠️ Lưu Ý:</strong> 
+                <ul style="margin: 10px 0;">
+                    <li>Phải sử dụng dấu gạch chéo <code>/</code> (không phải <code>\</code>)</li>
+                    <li>Đường dẫn bắt đầu bằng <code>assets/</code></li>
+                    <li>Viết đúng tên file (phân biệt chữ hoa/thường)</li>
+                </ul>
+            </div>
+
+            <h3>Bước 3️⃣: Xem Trước & Lưu</h3>
+            <ol class="step">
+                <li>Nhấn <strong>"Xem Trước"</strong> để kiểm tra</li>
+                <li>Kiểm tra link tài liệu có hiển thị không</li>
+                <li>Khi xong, lưu bài giảng</li>
+            </ol>
+
+            <div class="success">
+                <strong>✅ Hoàn Thành:</strong> Tài liệu có thể tải xuống từ bài học!
+            </div>
+        </div>
+
+        <div id="games" class="section">
+            <h2>🎮 Hướng Dẫn Nhúng Trò Chơi</h2>
+
+            <h3>Các Loại Game Có Thể Nhúng</h3>
+            <ul>
+                <li><strong>HTML5 Games</strong> - Game viết bằng HTML5, CSS3, JavaScript</li>
+                <li><strong>Scratch Games</strong> - Game tạo từ Scratch.mit.edu</li>
+                <li><strong>Game Embed</strong> - Game từ các trang có hỗ trợ embed</li>
+                <li><strong>Khan Academy Exercises</strong> - Bài tập toán tương tác</li>
+            </ul>
+
+            <h3>Cách Nhúng Game</h3>
+            <ol class="step">
+                <li><strong>Đăng nhập</strong> với tư cách <strong>Học Sinh</strong></li>
+                <li>Vào tab <strong>"Trò Chơi"</strong></li>
+                <li>Chọn loại game (Đoán Số, Giải Đố, Toán Nhanh)</li>
+                <li>Nhập <strong>URL game</strong> vào ô input</li>
+                <li>Nhấn <strong>"Chơi Ngay"</strong></li>
+            </ol>
+
+            <h3>📚 Các Trang Game Miễn Phí</h3>
+            <table>
+                <tr>
+                    <th>Platform</th>
+                    <th>Mô Tả</th>
+                    <th>Loại Game</th>
+                    <th>Link</th>
+                </tr>
+                <tr>
+                    <td>Scratch</td>
+                    <td>Tạo game, có thể tự làm</td>
+                    <td>HTML5</td>
+                    <td><a href="https://scratch.mit.edu">scratch.mit.edu</a></td>
+                </tr>
+                <tr>
+                    <td>Kongregate</td>
+                    <td>Kho game HTML5 lớn</td>
+                    <td>HTML5</td>
+                    <td><a href="https://www.kongregate.com">kongregate.com</a></td>
+                </tr>
+                <tr>
+                    <td>Itch.io</td>
+                    <td>Game indie độc lập</td>
+                    <td>HTML5</td>
+                    <td><a href="https://itch.io">itch.io</a></td>
+                </tr>
+                <tr>
+                    <td>Khan Academy</td>
+                    <td>Bài tập toán tương tác</td>
+                    <td>HTML5</td>
+                    <td><a href="https://www.khanacademy.org">khanacademy.org</a></td>
+                </tr>
+            </table>
+
+            <h3>🎯 Ví Dụ Nhúng Game Scratch</h3>
+            <p>Game Scratch có thể nhúng với URL:</p>
+            <div class="code-block">
+https://scratch.mit.edu/projects/[PROJECT_ID]/embed
+            </div>
+            <p>Ví dụ:</p>
+            <div class="code-block">
+https://scratch.mit.edu/projects/891301/embed
+            </div>
+
+            <div class="tip">
+                <strong>💡 Mẹo:</strong> 
+                <ul style="margin: 10px 0;">
+                    <li>Tìm game → Sao chép URL chính xác</li>
+                    <li>Kiểm tra game có thể nhúng không (phải có embed link)</li>
+                    <li>Nếu game không hiển thị, thử game khác</li>
+                </ul>
+            </div>
+
+            <div class="success">
+                <strong>✅ Hoàn Thành:</strong> Game đã được nhúng vào ứng dụng!
+            </div>
+        </div>
+
+        <div id="customize" class="section">
+            <h2>🎨 Tuỳ Chỉnh Giao Diện</h2>
+
+            <h3>Thay Đổi Màu Sắc</h3>
+            <p>Mở file <code>css/styles.css</code>, tìm phần `:root`:</p>
+            <div class="code-block">
+:root {
+    --primary-color: #FF6B6B;      /* Màu đỏ chính */
+    --secondary-color: #4ECDC4;    /* Màu xanh phụ */
+    --accent-color: #FFE66D;       /* Màu vàng nhấn */
+    --success-color: #95E1D3;      /* Màu xanh nhạt */
+}
+            </div>
+
+            <h3>Công Cụ Chọn Màu</h3>
+            <ul>
+                <li><a href="https://htmlcolorcodes.com">HTML Color Codes</a></li>
+                <li><a href="https://colorpicker.com">Color Picker</a></li>
+                <li><a href="https://www.colourlovers.com">Colour Lovers</a></li>
+            </ul>
+
+            <h3>Thay Đổi Font Chữ</h3>
+            <p>Trong <code>css/styles.css</code>:</p>
+            <div class="code-block">
+body {
+    font-family: 'Comic Sans MS', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+            </div>
+            <p>Thay bằng font khác:</p>
+            <div class="code-block">
+font-family: 'Arial', 'Verdana', 'Trebuchet MS', sans-serif;
+            </div>
+
+            <h3>Thay Đổi Hình Nền</h3>
+            <p>Tìm <code>body</code> trong <code>css/styles.css</code> và sửa:</p>
+            <div class="code-block">
+/* Gradient */
+background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+
+/* Hình ảnh */
+background: url('images/background.jpg');
+background-size: cover;
+background-attachment: fixed;
+            </div>
+        </div>
+
+        <div id="faq" class="section">
+            <h2>❓ Câu Hỏi Thường Gặp</h2>
+
+            <div class="step">
+                <strong>Q: Dữ liệu có được lưu không?</strong>
+                <p>A: Hiện tại chỉ là demo, chưa kết nối database. Dữ liệu sẽ mất khi refresh trang. Cần kết nối backend (Node.js, Python, PHP, v.v.) để lưu dữ liệu thực.</p>
+            </div>
+
+            <div class="step">
+                <strong>Q: Làm sao để mật khẩu được bảo mật?</strong>
+                <p>A: Hiện tại là demo (mật khẩu bất kỳ). Khi kết nối database, phải:
+                <ul style="margin: 10px 0;">
+                    <li>Mã hóa mật khẩu (bcrypt, argon2)</li>
+                    <li>Validate trên server</li>
+                    <li>Sử dụng HTTPS</li>
+                </ul>
+                </p>
+            </div>
+
+            <div class="step">
+                <strong>Q: Tôi có thể tự tạo game không?</strong>
+                <p>A: Có! Bạn có thể tạo game bằng Scratch (https://scratch.mit.edu), rồi nhúng vào ứng dụng.</p>
+            </div>
+
+            <div class="step">
+                <strong>Q: Làm sao để thêm nhiều bài học?</strong>
+                <p>A: Giáo viên vào "Giảng Dạy" → "Tạo Bài Giảng Mới" → Điền thông tin → Xem Trước → Lưu.</p>
+            </div>
+
+            <div class="step">
+                <strong>Q: Video YouTube không hiển thị?</strong>
+                <p>A: Kiểm tra:
+                <ul style="margin: 10px 0;">
+                    <li>Video ID có đúng không?</li>
+                    <li>Video có được riêng tư (private) không?</li>
+                    <li>Thử video khác để test</li>
+                </ul>
+                </p>
+            </div>
+
+            <div class="step">
+                <strong>Q: File tài liệu không tải được?</strong>
+                <p>A: Kiểm tra:
+                <ul style="margin: 10px 0;">
+                    <li>File có ở trong thư mục <code>assets/</code> không?</li>
+                    <li>Đường dẫn viết đúng không (phân biệt chữ hoa/thường)?</li>
+                    <li>Dùng dấu gạch chéo <code>/</code> không <code>\</code></li>
+                </ul>
+                </p>
+            </div>
+
+            <div class="step">
+                <strong>Q: Game không chạy được?</strong>
+                <p>A: Kiểm tra:
+                <ul style="margin: 10px 0;">
+                    <li>URL game có hợp lệ không?</li>
+                    <li>Game có phải HTML5 không?</li>
+                    <li>Game có thể nhúng trong iframe không?</li>
+                </ul>
+                </p>
+            </div>
+        </div>
+
+        <div id="resources" class="section">
+            <h2>🔗 Các Tài Nguyên Hữu Ích</h2>
+
+            <div class="grid">
+                <div class="card">
+                    <h3>📚 Bài Học Toán</h3>
+                    <ul>
+                        <li><a href="https://www.khanacademy.org">Khan Academy</a></li>
+                        <li><a href="https://www.youtube.com/c/3Blue1Brown">3Blue1Brown</a></li>
+                        <li><a href="https://www.youtube.com/c/NumberphileOfficial">Numberphile</a></li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>🎮 Tạo Game</h3>
+                    <ul>
+                        <li><a href="https://scratch.mit.edu">Scratch</a></li>
+                        <li><a href="https://www.codecademy.com">Codecademy</a></li>
+                        <li><a href="https://unity.com">Unity</a></li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>🎨 Design & Màu Sắc</h3>
+                    <ul>
+                        <li><a href="https://htmlcolorcodes.com">HTML Color Codes</a></li>
+                        <li><a href="https://www.colourlovers.com">Colour Lovers</a></li>
+                        <li><a href="https://dribbble.com">Dribbble</a></li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>💻 Lập Trình Web</h3>
+                    <ul>
+                        <li><a href="https://developer.mozilla.org">MDN Web Docs</a></li>
+                        <li><a href="https://www.w3schools.com">W3Schools</a></li>
+                        <li><a href="https://freecodecamp.org">FreeCodeCamp</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="button-group">
+            <button class="btn" onclick="window.location.href='index.html'">🏠 Quay Lại Ứng Dụng</button>
+            <button class="btn btn-secondary" onclick="window.open('README.md')">📖 Đọc README</button>
+        </div>
+
+        <hr style="margin: 30px 0; border: none; border-top: 2px solid #ddd;">
+        <p style="text-align: center; color: #999; margin-top: 20px;">
+            <strong>Toán Vui Vẻ</strong> - Ứng Dụng Hỗ Trợ Học Toán Cho Trẻ Tiền Tiểu Học<br>
+            Phiên Bản: 1.0.0 | Trạng Thái: Demo
+        </p>
+    </div>
+</body>
+</html>

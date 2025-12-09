@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ứng Dụng Hỗ Trợ Học Toán Trẻ Tiền Tiểu Học</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Main Container -->
+    <div id="app">
+        <!-- Login Selection Page -->
+        <div id="loginSelectionPage" class="page active">
+            <div class="login-selection-container">
+                <div class="logo-section">
+                    <h1 class="app-title">🎓 Toán Vui Vẻ</h1>
+                    <p class="app-subtitle">Ứng dụng học toán cho trẻ tiền tiểu học</p>
+                </div>
+
+                <div class="login-options">
+                    <button class="login-btn admin-btn" onclick="goToLogin('admin')">
+                        <span class="login-icon">👨‍💼</span>
+                        <span class="login-text">Đăng Nhập Admin</span>
+                    </button>
+                    <button class="login-btn teacher-btn" onclick="goToLogin('teacher')">
+                        <span class="login-icon">👨‍🏫</span>
+                        <span class="login-text">Đăng Nhập Giáo Viên</span>
+                    </button>
+                    <button class="login-btn student-btn" onclick="goToLogin('student')">
+                        <span class="login-icon">👧</span>
+                        <span class="login-text">Đăng Nhập Học Sinh</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Login Modal -->
+        <div id="adminLoginPage" class="login-modal">
+            <div class="modal-backdrop" onclick="backToLoginSelection()"></div>
+            <div class="login-card-modal">
+                <button class="modal-close" onclick="backToLoginSelection()">✕</button>
+                <h2>Đăng Nhập Admin</h2>
+                <div class="hint-box">Tài khoản test: admin / 123456</div>
+                <form onsubmit="handleAdminLogin(event)">
+                    <div class="form-group">
+                        <label for="adminUsername">Tên đăng nhập:</label>
+                        <input type="text" id="adminUsername" class="form-input" placeholder="Nhập tên đăng nhập" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="adminPassword">Mật khẩu:</label>
+                        <input type="password" id="adminPassword" class="form-input" placeholder="Nhập mật khẩu" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Đăng Nhập</button>
+                </form>
+                <button class="btn-secondary" onclick="backToLoginSelection()">Quay Lại</button>
+            </div>
+        </div>
+
+        <!-- Teacher Login Modal -->
+        <div id="teacherLoginPage" class="login-modal">
+            <div class="modal-backdrop" onclick="backToLoginSelection()"></div>
+            <div class="login-card-modal">
+                <button class="modal-close" onclick="backToLoginSelection()">✕</button>
+                <h2>Đăng Nhập Giáo Viên</h2>
+                <div class="hint-box">Tài khoản test: teacher / 123456</div>
+                <form onsubmit="handleTeacherLogin(event)">
+                    <div class="form-group">
+                        <label for="teacherUsername">Tên đăng nhập:</label>
+                        <input type="text" id="teacherUsername" class="form-input" placeholder="Nhập tên đăng nhập" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="teacherPassword">Mật khẩu:</label>
+                        <input type="password" id="teacherPassword" class="form-input" placeholder="Nhập mật khẩu" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Đăng Nhập</button>
+                </form>
+                <button class="btn-secondary" onclick="backToLoginSelection()">Quay Lại</button>
+            </div>
+        </div>
+
+        <!-- Student Login Modal -->
+        <div id="studentLoginPage" class="login-modal">
+            <div class="modal-backdrop" onclick="backToLoginSelection()"></div>
+            <div class="login-card-modal">
+                <button class="modal-close" onclick="backToLoginSelection()">✕</button>
+                <h2>Đăng Nhập Học Sinh</h2>
+                <div class="hint-box">Tài khoản test: student / 123456</div>
+                <form onsubmit="handleStudentLogin(event)">
+                    <div class="form-group">
+                        <label for="studentUsername">Tên đăng nhập:</label>
+                        <input type="text" id="studentUsername" class="form-input" placeholder="Nhập tên đăng nhập" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="studentPassword">Mật khẩu:</label>
+                        <input type="password" id="studentPassword" class="form-input" placeholder="Nhập mật khẩu" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Đăng Nhập</button>
+                </form>
+                <button class="btn-secondary" onclick="backToLoginSelection()">Quay Lại</button>
+            </div>
+        </div>
+
+        <!-- Admin Dashboard -->
+        <div id="adminDashboard" class="page">
+            <div class="dashboard-container">
+                <nav class="navbar">
+                    <div class="nav-left">
+                        <h1 class="logo">🎓 Toán Vui Vẻ</h1>
+                    </div>
+                    <div class="nav-right">
+                        <span class="user-info">Admin</span>
+                        <button class="btn-logout" onclick="logout()">Đăng Xuất</button>
+                    </div>
+                </nav>
+
+                <div class="dashboard-content">
+                    <div class="sidebar">
+                        <button class="nav-item active" onclick="switchTab('admin', 'dashboard')">📊 Dashboard</button>
+                        <button class="nav-item" onclick="switchTab('admin', 'users')">👥 Quản Lý Người Dùng</button>
+                        <button class="nav-item" onclick="switchTab('admin', 'content')">📚 Quản Lý Nội Dung</button>
+                        <button class="nav-item" onclick="switchTab('admin', 'reports')">📈 Báo Cáo</button>
+                    </div>
+
+                    <div class="main-content">
+                        <div id="admin-dashboard" class="tab-content active">
+                            <h2>Bảng Điều Khiển Admin</h2>
+                            <div class="stats-grid">
+                                <div class="stat-card">
+                                    <h3>Tổng Học Sinh</h3>
+                                    <p class="stat-number">156</p>
+                                </div>
+                                <div class="stat-card">
+                                    <h3>Tổng Giáo Viên</h3>
+                                    <p class="stat-number">12</p>
+                                </div>
+                                <div class="stat-card">
+                                    <h3>Bài Học Hoàn Thành</h3>
+                                    <p class="stat-number">428</p>
+                                </div>
+                                <div class="stat-card">
+                                    <h3>Tỷ Lệ Hoàn Thành</h3>
+                                    <p class="stat-number">85%</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="admin-users" class="tab-content">
+                            <h2>Quản Lý Người Dùng</h2>
+                            <p>Quản lý tài khoản học sinh, giáo viên và phụ huynh.</p>
+                        </div>
+
+                        <div id="admin-content" class="tab-content">
+                            <h2>Quản Lý Nội Dung</h2>
+                            <p>Quản lý các bài học, video, và tài liệu giáo dục.</p>
+                        </div>
+
+                        <div id="admin-reports" class="tab-content">
+                            <h2>Báo Cáo</h2>
+                            <p>Xem các báo cáo chi tiết về hoạt động của hệ thống.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Teacher Dashboard -->
+        <div id="teacherDashboard" class="page">
+            <div class="dashboard-container">
+                <nav class="navbar">
+                    <div class="nav-left">
+                        <h1 class="logo">🎓 Toán Vui Vẻ</h1>
+                    </div>
+                    <div class="nav-right">
+                        <span class="user-info">Giáo Viên</span>
+                        <button class="btn-logout" onclick="logout()">Đăng Xuất</button>
+                    </div>
+                </nav>
+
+                <div class="dashboard-content">
+                    <div class="sidebar">
+                        <button class="nav-item active" onclick="switchTab('teacher', 'dashboard')">📊 Dashboard</button>
+                        <button class="nav-item" onclick="switchTab('teacher', 'lessons')">📖 Quản Lý Bài Học</button>
+                        <button class="nav-item" onclick="switchTab('teacher', 'practices')">✏️ Quản Lý Bài Tập</button>
+                        <button class="nav-item" onclick="switchTab('teacher', 'tests')">📝 Quản Lý Bài Thi</button>
+                        <button class="nav-item" onclick="switchTab('teacher', 'teach')">🎓 Tạo Bài Giảng Mới</button>
+                        <button class="nav-item" onclick="switchTab('teacher', 'manage-students')">👥 Quản Lý Học Sinh</button>
+                        <button class="nav-item" onclick="switchTab('teacher', 'student-progress')">📈 Tiến Độ Học Sinh</button>
+                    </div>
+
+                    <div class="main-content">
+                        <div id="teacher-dashboard" class="tab-content active">
+                            <h2>Bảng Điều Khiển Giáo Viên</h2>
+                            <div class="stats-grid">
+                                <div class="stat-card">
+                                    <h3>Lớp Học</h3>
+                                    <p class="stat-number">5</p>
+                                </div>
+                                <div class="stat-card">
+                                    <h3>Tổng Học Sinh</h3>
+                                    <p class="stat-number">45</p>
+                                </div>
+                                <div class="stat-card">
+                                    <h3>Bài Học Hôm Nay</h3>
+                                    <p class="stat-number">3</p>
+                                </div>
+                                <div class="stat-card">
+                                    <h3>Học Sinh Hoàn Thành</h3>
+                                    <p class="stat-number">38</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="teacher-lessons" class="tab-content">
+                            <h2>Quản Lý Bài Học</h2>
+                            <button class="btn-primary" onclick="showAddLessonForm()">➕ Thêm Bài Học Mới</button>
+                            <div id="teacher-lessons-list" style="margin-top: 20px;"></div>
+                        </div>
+
+                        <div id="teacher-practices" class="tab-content">
+                            <h2>Quản Lý Bài Tập</h2>
+                            <button class="btn-primary" onclick="showAddPracticeForm()">➕ Thêm Bài Tập Mới</button>
+                            <div id="teacher-practices-list" style="margin-top: 20px;"></div>
+                        </div>
+
+                        <div id="teacher-tests" class="tab-content">
+                            <h2>Quản Lý Bài Thi</h2>
+                            <button class="btn-primary" onclick="showAddTestForm()">➕ Thêm Bài Thi Mới</button>
+                            <div id="teacher-tests-list" style="margin-top: 20px;"></div>
+                        </div>
+
+                        <div id="teacher-teach" class="tab-content">
+                            <h2>Giảng Dạy</h2>
+                            <button class="btn-primary" onclick="showTeachingPage()">Tạo Bài Giảng Mới</button>
+                            <div style="margin-top: 20px;">
+                                <p>Danh sách bài giảng của bạn</p>
+                            </div>
+                        </div>
+
+                        <div id="teacher-manage-students" class="tab-content">
+                            <h2>Quản Lý Học Sinh</h2>
+                            <button class="btn-primary" onclick="showAddStudentForm()">➕ Thêm Học Sinh Mới</button>
+                            <div id="teacher-students-list" style="margin-top: 20px;">
+                                <table style="width: 100%; border-collapse: collapse; margin-top: 15px;">
+                                    <thead>
+                                        <tr style="background-color: #f0f0f0; border-bottom: 2px solid #ddd;">
+                                            <th style="padding: 12px; text-align: left; border: 1px solid #ddd;">Tên Học Sinh</th>
+                                            <th style="padding: 12px; text-align: left; border: 1px solid #ddd;">Email</th>
+                                            <th style="padding: 12px; text-align: left; border: 1px solid #ddd;">Trạng Thái</th>
+                                            <th style="padding: 12px; text-align: center; border: 1px solid #ddd;">Hành Động</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="students-tbody">
+                                        <tr style="border-bottom: 1px solid #ddd;">
+                                            <td style="padding: 12px; border: 1px solid #ddd;">Nguyễn Văn A</td>
+                                            <td style="padding: 12px; border: 1px solid #ddd;">student1@example.com</td>
+                                            <td style="padding: 12px; border: 1px solid #ddd;"><span style="background-color: #4ECDC4; color: white; padding: 4px 8px; border-radius: 4px; font-size: 12px;">Hoạt Động</span></td>
+                                            <td style="padding: 12px; border: 1px solid #ddd; text-align: center;"><button class="btn-small" onclick="editStudent(1)" style="background-color: #FFE66D; margin-right: 5px;">Sửa</button><button class="btn-small" onclick="deleteStudent(1)" style="background-color: #FF6B6B;">Xóa</button></td>
+                                        </tr>
+                                        <tr style="border-bottom: 1px solid #ddd;">
+                                            <td style="padding: 12px; border: 1px solid #ddd;">Nguyễn Văn B</td>
+                                            <td style="padding: 12px; border: 1px solid #ddd;">student2@example.com</td>
+                                            <td style="padding: 12px; border: 1px solid #ddd;"><span style="background-color: #4ECDC4; color: white; padding: 4px 8px; border-radius: 4px; font-size: 12px;">Hoạt Động</span></td>
+                                            <td style="padding: 12px; border: 1px solid #ddd; text-align: center;"><button class="btn-small" onclick="editStudent(2)" style="background-color: #FFE66D; margin-right: 5px;">Sửa</button><button class="btn-small" onclick="deleteStudent(2)" style="background-color: #FF6B6B;">Xóa</button></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div id="teacher-student-progress" class="tab-content">
+                            <h2>Tiến Độ Học Sinh</h2>
+                            <div style="margin-top: 20px;">
+                                <div style="margin-bottom: 20px;">
+                                    <h3>Nguyễn Văn A</h3>
+                                    <p>📖 Bài Học Hoàn Thành: <strong>8/10</strong></p>
+                                    <div style="background-color: #f0f0f0; border-radius: 10px; height: 20px; margin: 10px 0; overflow: hidden;">
+                                        <div style="background-color: #4ECDC4; height: 100%; width: 80%;"></div>
+                                    </div>
+                                    <p>✏️ Bài Tập Hoàn Thành: <strong>7/10</strong></p>
+                                    <div style="background-color: #f0f0f0; border-radius: 10px; height: 20px; margin: 10px 0; overflow: hidden;">
+                                        <div style="background-color: #FFE66D; height: 100%; width: 70%;"></div>
+                                    </div>
+                                    <p>📝 Bài Thi Hoàn Thành: <strong>2/2</strong> (Điểm: 85%)</p>
+                                    <div style="background-color: #f0f0f0; border-radius: 10px; height: 20px; margin: 10px 0; overflow: hidden;">
+                                        <div style="background-color: #FF6B6B; height: 100%; width: 100%;"></div>
+                                    </div>
+                                </div>
+                                <hr>
+                                <div style="margin-bottom: 20px;">
+                                    <h3>Nguyễn Văn B</h3>
+                                    <p>📖 Bài Học Hoàn Thành: <strong>5/10</strong></p>
+                                    <div style="background-color: #f0f0f0; border-radius: 10px; height: 20px; margin: 10px 0; overflow: hidden;">
+                                        <div style="background-color: #4ECDC4; height: 100%; width: 50%;"></div>
+                                    </div>
+                                    <p>✏️ Bài Tập Hoàn Thành: <strong>5/10</strong></p>
+                                    <div style="background-color: #f0f0f0; border-radius: 10px; height: 20px; margin: 10px 0; overflow: hidden;">
+                                        <div style="background-color: #FFE66D; height: 100%; width: 50%;"></div>
+                                    </div>
+                                    <p>📝 Bài Thi Hoàn Thành: <strong>1/2</strong> (Điểm: 75%)</p>
+                                    <div style="background-color: #f0f0f0; border-radius: 10px; height: 20px; margin: 10px 0; overflow: hidden;">
+                                        <div style="background-color: #FF6B6B; height: 100%; width: 50%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Teaching Page -->
+        <div id="teachingPage" class="page">
+            <div class="teaching-container">
+                <nav class="navbar">
+                    <div class="nav-left">
+                        <button class="btn-back" onclick="backToDashboard('teacher')">
+                            <span>←</span>
+                            <span>Quay Lại</span>
+                        </button>
+                        <h1 class="logo">Giảng Dạy</h1>
+                    </div>
+                    <div class="nav-right">
+                        <button class="btn-logout" onclick="logout()">Đăng Xuất</button>
+                    </div>
+                </nav>
+
+                <div class="teaching-content">
+                    <div class="teaching-form">
+                        <h2>Tạo Bài Giảng Mới</h2>
+
+                        <div class="form-group">
+                            <label for="lessonTitle">Tiêu Đề Bài Học:</label>
+                            <input type="text" id="lessonTitle" class="form-input" placeholder="Nhập tiêu đề bài học">
+                            <input type="hidden" id="editingLessonId" value="">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="lessonImage">Hình Nền / Tiêu Đề Bài Học:</label>
+                            <input type="text" id="lessonImage" class="form-input" placeholder="URL hình ảnh (vd: images/lesson1.jpg)">
+                            <small>Sửa trong CSS: .teaching-card { background-image: url('...'); }</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="videoUrl">Nhúng Video YouTube:</label>
+                            <input type="text" id="videoUrl" class="form-input" placeholder="Nhập YouTube Video ID (vd: dQw4w9WgXcQ)">
+                            <!-- ĐIỂM NHÚNG VIDEO GIẢNG DẠY: Nhập YouTube Video ID ở đây -->
+                            <small>Video sẽ được nhúng từ: https://www.youtube.com/embed/[VIDEO_ID]</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="fileAttachment">File Đính Kèm (PDF):</label>
+                            <input type="text" id="fileAttachment" class="form-input" placeholder="URL file PDF (vd: assets/lesson1.pdf)">
+                            <!-- ĐIỂM NHÚNG FILE PDF: Nhập đường dẫn file PDF ở đây -->
+                            <small>Hỗ trợ: PDF (.pdf) - File sẽ được hiển thị trực tiếp trong trang web</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="lessonDescription">Mô Tả Bài Học:</label>
+                            <textarea id="lessonDescription" class="form-textarea" placeholder="Nhập mô tả chi tiết"></textarea>
+                        </div>
+
+                        <div style="display: flex; gap: 10px;">
+                            <button class="btn-primary" onclick="previewLesson()">Xem Trước</button>
+                            <button class="btn-primary" style="background-color: #4ECDC4;" onclick="submitTeacherLesson()">Lưu & Gửi Cho Học Sinh</button>
+                        </div>
+                    </div>
+
+                    <div class="teaching-preview">
+                        <h2>Xem Trước Bài Học</h2>
+                        <div id="lessonPreview" class="lesson-preview-area">
+                            <p style="color: #999;">Bài học sẽ hiển thị ở đây</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Student Dashboard -->
+        <div id="studentDashboard" class="page">
+            <div class="dashboard-container">
+                <nav class="navbar">
+                    <div class="nav-left">
+                        <h1 class="logo">🎓 Toán Vui Vẻ</h1>
+                    </div>
+                    <div class="nav-right">
+                        <span class="user-info">Học Sinh</span>
+                        <button class="btn-logout" onclick="logout()">Đăng Xuất</button>
+                    </div>
+                </nav>
+
+                <div class="dashboard-content">
+                    <div class="main-content">
+                        <div id="student-dashboard" class="tab-content active">
+                            <h2>Xin Chào! 👋</h2>
+                            <div class="welcome-section">
+                                <p class="welcome-text">Bạn muốn làm gì hôm nay?</p>
+                                <div class="quick-actions">
+                                    <button class="quick-btn" onclick="switchTab('student', 'lessons')">
+                                        <span>📖</span>
+                                        <span>Học Tập</span>
+                                    </button>
+                                    <button class="quick-btn" onclick="switchTab('student', 'practice')">
+                                        <span>✏️</span>
+                                        <span>Luyện Tập</span>
+                                    </button>
+                                    <button class="quick-btn" onclick="switchTab('student', 'test')">
+                                        <span>✅</span>
+                                        <span>Kiểm Tra</span>
+                                    </button>
+                                    <button class="quick-btn" onclick="switchTab('student', 'games')">
+                                        <span>🎮</span>
+                                        <span>Trò Chơi</span>
+                                    </button>
+                                    <button class="quick-btn" onclick="switchTab('student', 'progress')">
+                                        <span>📈</span>
+                                        <span>Tiến Độ</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="progress-section">
+                                <h3>Tiến Độ Hôm Nay</h3>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 65%;"></div>
+                                </div>
+                                <p>Bạn đã hoàn thành 65% bài học hôm nay!</p>
+                            </div>
+                        </div>
+
+                        <div id="student-lessons" class="tab-content">
+                            <div class="tab-header">
+                                <button class="btn-back-tab" onclick="switchTab('student', 'dashboard')">
+                                    <span>←</span>
+                                    <span>Trở Về</span>
+                                </button>
+                                <h2>📖 Học Tập</h2>
+                            </div>
+                            <div id="student-lessons-list" class="content-list">
+                            </div>
+                        </div>
+
+                        <div id="student-practice" class="tab-content">
+                            <div class="tab-header">
+                                <button class="btn-back-tab" onclick="switchTab('student', 'dashboard')">
+                                    <span>←</span>
+                                    <span>Trở Về</span>
+                                </button>
+                                <h2>✏️ Luyện Tập</h2>
+                            </div>
+                            <div id="student-practice-list" class="content-list">
+                            </div>
+                        </div>
+
+                        <div id="student-test" class="tab-content">
+                            <div class="tab-header">
+                                <button class="btn-back-tab" onclick="switchTab('student', 'dashboard')">
+                                    <span>←</span>
+                                    <span>Trở Về</span>
+                                </button>
+                                <h2>✅ Kiểm Tra</h2>
+                            </div>
+                            <div id="student-test-list" class="content-list">
+                            </div>
+                        </div>
+
+                        <div id="student-games" class="tab-content">
+                            <div class="tab-header">
+                                <button class="btn-back-tab" onclick="switchTab('student', 'dashboard')">
+                                    <span>←</span>
+                                    <span>Trở Về</span>
+                                </button>
+                                <h2>🎮 Trò Chơi Giáo Dục</h2>
+                            </div>
+                            <div class="games-grid">
+                                <div class="game-card">
+                                    <div class="game-title">🎲 Đoán Số</div>
+                                    <p>Chơi trò chơi đoán số để rèn luyện tư duy</p>
+                                    <input type="text" class="game-url-input" placeholder="Nhập URL trò chơi" id="guessingGameUrl">
+                                    <!-- ĐIỂM NHÚNG GAME 1: Nhập URL trò chơi "Đoán Số" ở đây -->
+                                    <button class="btn-primary" onclick="playGame('guessing')">Chơi Ngay</button>
+                                </div>
+                                <div class="game-card">
+                                    <div class="game-title">🧩 Giải Đố</div>
+                                    <p>Giải các bài toán và nhận thưởng</p>
+                                    <input type="text" class="game-url-input" placeholder="Nhập URL trò chơi" id="puzzleGameUrl">
+                                    <!-- ĐIỂM NHÚNG GAME 2: Nhập URL trò chơi "Giải Đố" ở đây -->
+                                    <button class="btn-primary" onclick="playGame('puzzle')">Chơi Ngay</button>
+                                </div>
+                                <div class="game-card">
+                                    <div class="game-title">⚡ Toán Nhanh</div>
+                                    <p>Tính toán nhanh nhất có thể</p>
+                                    <input type="text" class="game-url-input" placeholder="Nhập URL trò chơi" id="quickMathUrl">
+                                    <!-- ĐIỂM NHÚNG GAME 3: Nhập URL trò chơi "Toán Nhanh" ở đây -->
+                                    <button class="btn-primary" onclick="playGame('quickMath')">Chơi Ngay</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="student-progress" class="tab-content">
+                            <div class="tab-header">
+                                <button class="btn-back-tab" onclick="switchTab('student', 'dashboard')">
+                                    <span>←</span>
+                                    <span>Trở Về</span>
+                                </button>
+                                <h2>📈 Tiến Độ Của Tôi</h2>
+                            </div>
+                            <div class="progress-section">
+                                <h3>Bài Học Hoàn Thành</h3>
+                                <div class="progress-item">
+                                    <span>Bài 1: Số 1 đến 5</span>
+                                    <div class="progress-bar-small">
+                                        <div class="progress-fill" style="width: 100%;"></div>
+                                    </div>
+                                </div>
+                                <div class="progress-item">
+                                    <span>Bài 2: Cộng Cơ Bản</span>
+                                    <div class="progress-bar-small">
+                                        <div class="progress-fill" style="width: 75%;"></div>
+                                    </div>
+                                </div>
+                                <div class="progress-item">
+                                    <span>Bài 3: Trừ Cơ Bản</span>
+                                    <div class="progress-bar-small">
+                                        <div class="progress-fill" style="width: 50%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lesson Detail Page -->
+        <div id="lessonDetailPage" class="page">
+            <div class="lesson-detail-container">
+                <nav class="navbar">
+                    <div class="nav-left">
+                        <button class="btn-back" onclick="pauseLessonVideo(); backToDashboard('student')">
+                            <span>←</span>
+                            <span>Quay Lại</span>
+                        </button>
+                        <h1 class="logo">Bài Học Chi Tiết</h1>
+                    </div>
+                    <div class="nav-right">
+                        <button class="btn-logout" onclick="logout()">Đăng Xuất</button>
+                    </div>
+                </nav>
+
+                <div class="lesson-detail-content">
+                    <div class="lesson-main">
+                        <h2 id="detailTitle">Bài 1: Số 1 đến 5</h2>
+                        
+                        <div class="video-container">
+                            <h3>📹 Video Giảng Dạy</h3>
+                            <iframe id="lessonVideo" width="100%" height="400" 
+                                src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
+                                frameborder="0" allowfullscreen style="border-radius: 15px;"></iframe>
+                        </div>
+
+                        <div class="materials-section">
+                            <h3>📄 Tài Liệu Đính Kèm (PDF)</h3>
+                            <div id="pdfContainer" class="pdf-container">
+                                <p style="text-align: center; color: #999;">Chưa có tài liệu PDF nào</p>
+                            </div>
+                        </div>
+
+                        <div class="description-section">
+                            <h3>📝 Nội Dung Bài Học</h3>
+                            <p id="detailDescription">Trong bài học này, chúng ta sẽ học cách nhận biết và đếm từ 1 đến 5.</p>
+                        </div>
+
+                        <button class="btn-primary" onclick="completeLesson()">✅ Đánh Dấu Đã Hoàn Thành</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Player Page -->
+        <div id="gamePlayerPage" class="page">
+            <div class="game-player-container">
+                <nav class="navbar">
+                    <div class="nav-left">
+                        <button class="btn-back" onclick="backToDashboard('student')">
+                            <span>←</span>
+                            <span>Quay Lại</span>
+                        </button>
+                        <h1 class="logo">Trò Chơi</h1>
+                    </div>
+                    <div class="nav-right">
+                        <button class="btn-logout" onclick="logout()">Đăng Xuất</button>
+                    </div>
+                </nav>
+
+                <div class="game-content">
+                    <div class="game-frame-container">
+                        <iframe id="gameFrame" width="100%" height="600" 
+                            frameborder="0" allowfullscreen></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

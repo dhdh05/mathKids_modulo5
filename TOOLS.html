@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Công Cụ Trích Xuất - Toán Vui Vẻ</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #2C3E50;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #FF6B6B;
+            margin-bottom: 30px;
+            text-align: center;
+            font-size: 2rem;
+        }
+
+        .tool-section {
+            margin-bottom: 40px;
+            padding: 20px;
+            background: #f7f9fc;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+        }
+
+        .tool-section h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #2C3E50;
+        }
+
+        input[type="text"],
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: 'Courier New', monospace;
+            transition: all 0.3s;
+        }
+
+        input[type="text"]:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #FF6B6B;
+            box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .result {
+            background: white;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 10px;
+            border: 1px solid #ddd;
+            word-break: break-all;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+
+        button {
+            background: linear-gradient(135deg, #FF6B6B 0%, #FF8787 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: transform 0.3s;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+        }
+
+        .info-box {
+            background: #e7f3ff;
+            border-left: 4px solid #0066cc;
+            padding: 12px;
+            margin-top: 10px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+
+        .success {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 12px;
+            margin-top: 10px;
+            border-radius: 8px;
+            color: #155724;
+        }
+
+        .copy-btn {
+            background: #4ECDC4;
+            padding: 8px 16px;
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        .copy-btn:hover {
+            background: #45b8b0;
+        }
+
+        .example {
+            background: #f5f5f5;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+            font-size: 0.85rem;
+            border: 1px solid #ddd;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .card {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .card:hover {
+            background: #f7f9fc;
+            border-color: #FF6B6B;
+            transform: translateY(-3px);
+        }
+
+        .card-title {
+            font-weight: bold;
+            color: #FF6B6B;
+            margin-bottom: 5px;
+        }
+
+        .card-desc {
+            font-size: 0.85rem;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🛠️ Công Cụ Trích Xuất - Toán Vui Vẻ</h1>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('youtube')">📺 Video YouTube</button>
+            <button class="tab-btn" onclick="switchTab('games')">🎮 Trò Chơi</button>
+            <button class="tab-btn" onclick="switchTab('files')">📄 Tài Liệu</button>
+        </div>
+
+        <!-- ===== YOUTUBE TAB ===== -->
+        <div id="youtube" class="tab-content active">
+            <div class="tool-section">
+                <h2>📺 Trích Xuất Video ID Từ YouTube</h2>
+
+                <div class="form-group">
+                    <label for="youtubeUrl">Dán URL YouTube (Ctrl+V):</label>
+                    <input type="text" id="youtubeUrl" placeholder="https://www.youtube.com/watch?v=dQw4w9WgXcQ" oninput="extractVideoId()">
+                </div>
+
+                <div class="info-box">
+                    <strong>💡 Cách lấy:</strong>
+                    <ol style="margin-left: 20px; margin-top: 5px;">
+                        <li>Vào YouTube</li>
+                        <li>Chọn video bạn muốn</li>
+                        <li>Sao chép URL từ thanh địa chỉ (Ctrl+C)</li>
+                        <li>Dán vào ô bên trên (Ctrl+V)</li>
+                    </ol>
+                </div>
+
+                <div class="result" id="videoIdResult" style="display: none;">
+                    <strong>✅ Video ID:</strong><br>
+                    <span id="videoIdValue"></span>
+                </div>
+
+                <button class="copy-btn" id="copyVideoBtn" onclick="copyToClipboard('videoIdValue')" style="display: none;">📋 Sao Chép Video ID</button>
+
+                <div class="example">
+                    <strong>📌 Ví dụ:</strong><br>
+                    URL: https://www.youtube.com/watch?v=dQw4w9WgXcQ<br>
+                    Video ID: <code>dQw4w9WgXcQ</code><br>
+                    <br>
+                    👉 Nhập Video ID này vào ứng dụng!
+                </div>
+
+                <h3 style="margin-top: 20px; color: #667eea;">📚 Một Số Video Toán Học Miễn Phí</h3>
+                <div class="grid">
+                    <div class="card" onclick="fillYoutubeUrl('https://www.youtube.com/watch?v=dQw4w9WgXcQ')">
+                        <div class="card-title">Khan Academy</div>
+                        <div class="card-desc">Bài giảng toán cơ bản</div>
+                    </div>
+                    <div class="card" onclick="alert('Tìm video yêu thích trên YouTube và sao chép URL!')">
+                        <div class="card-title">YouTube Search</div>
+                        <div class="card-desc">Tìm video bạn muốn</div>
+                    </div>
+                    <div class="card" onclick="alert('Tìm các kênh giáo dục toán học: Math Antics, PatrickJMT, v.v.')">
+                        <div class="card-title">Các Kênh Khác</div>
+                        <div class="card-desc">Math Antics, PatrickJMT</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== GAMES TAB ===== -->
+        <div id="games" class="tab-content">
+            <div class="tool-section">
+                <h2>🎮 Công Cụ Game</h2>
+
+                <h3 style="color: #667eea; margin-top: 15px; margin-bottom: 10px;">🎯 Các Trang Game Miễn Phí</h3>
+                <div class="grid">
+                    <div class="card" onclick="copyAndAlert('https://scratch.mit.edu/projects/891301/embed')">
+                        <div class="card-title">Scratch</div>
+                        <div class="card-desc">Game tự tạo hoặc của người khác</div>
+                        <button style="background: #4ECDC4; margin-top: 10px; font-size: 0.8rem;">📋 Sao Chép Link Demo</button>
+                    </div>
+                    <div class="card" onclick="alert('Vào kongregate.com → Tìm game → Sao chép URL')">
+                        <div class="card-title">Kongregate</div>
+                        <div class="card-desc">Kho game HTML5 lớn</div>
+                    </div>
+                    <div class="card" onclick="alert('Vào itch.io → Tìm game → Sao chép embed URL')">
+                        <div class="card-title">Itch.io</div>
+                        <div class="card-desc">Game indie độc lập</div>
+                    </div>
+                    <div class="card" onclick="alert('Vào khanacademy.org → Tìm bài tập → Sao chép URL')">
+                        <div class="card-title">Khan Academy</div>
+                        <div class="card-desc">Bài tập toán tương tác</div>
+                    </div>
+                </div>
+
+                <h3 style="color: #667eea; margin-top: 20px; margin-bottom: 10px;">🔧 Dán URL Game</h3>
+                <div class="form-group">
+                    <label for="gameUrl">Dán URL Game (Ctrl+V):</label>
+                    <input type="text" id="gameUrl" placeholder="https://scratch.mit.edu/projects/891301/embed">
+                </div>
+
+                <button onclick="validateGameUrl()">✅ Kiểm Tra URL Game</button>
+
+                <div class="result" id="gameResult" style="display: none;">
+                    <strong id="gameResultText"></strong>
+                </div>
+
+                <div class="example">
+                    <strong>📌 Ví dụ URL Game Hợp Lệ:</strong><br>
+                    ✅ https://scratch.mit.edu/projects/891301/embed<br>
+                    ✅ https://www.kongregate.com/embed/567890<br>
+                    ✅ https://itch.io/embed/123456<br>
+                    <br>
+                    <strong>❌ URL Không Hợp Lệ:</strong><br>
+                    ❌ https://example-game.com/game (không có embed)<br>
+                    ❌ Game Flash (không hỗ trợ)
+                </div>
+
+                <h3 style="color: #667eea; margin-top: 20px; margin-bottom: 10px;">💾 Sao Chép Game URL</h3>
+                <div class="form-group">
+                    <label>Sao Chép URL này để sử dụng trong ứng dụng:</label>
+                    <div class="result">
+                        <input type="text" id="gameUrlOutput" readonly style="border: none; background: transparent; font-size: 0.9rem; padding: 0;">
+                    </div>
+                    <button class="copy-btn" onclick="copyToClipboard('gameUrlOutput')">📋 Sao Chép</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== FILES TAB ===== -->
+        <div id="files" class="tab-content">
+            <div class="tool-section">
+                <h2>📄 Công Cụ Tài Liệu</h2>
+
+                <div class="info-box">
+                    <strong>📍 Cách Thêm Tài Liệu:</strong>
+                    <ol style="margin-left: 20px; margin-top: 5px;">
+                        <li>Chuẩn bị file PDF, Word, hoặc PowerPoint</li>
+                        <li>Đặt file vào thư mục <code>assets/</code></li>
+                        <li>Sao chép đường dẫn bên dưới</li>
+                        <li>Dán vào ứng dụng</li>
+                    </ol>
+                </div>
+
+                <h3 style="color: #667eea; margin-top: 15px; margin-bottom: 10px;">📁 Tạo Đường Dẫn File</h3>
+                <div class="form-group">
+                    <label for="fileName">Tên File (ví dụ: lesson1.pdf):</label>
+                    <input type="text" id="fileName" placeholder="lesson1.pdf" oninput="generateFilePath()">
+                </div>
+
+                <div class="result" id="filePathResult" style="display: none;">
+                    <strong>✅ Đường Dẫn:</strong><br>
+                    <span id="filePathValue"></span>
+                </div>
+
+                <button class="copy-btn" id="copyFileBtn" onclick="copyToClipboard('filePathValue')" style="display: none;">📋 Sao Chép Đường Dẫn</button>
+
+                <div class="example">
+                    <strong>📌 Ví dụ Đường Dẫn:</strong><br>
+                    ✅ assets/lesson1.pdf<br>
+                    ✅ assets/slide.pptx<br>
+                    ✅ assets/document.docx<br>
+                    <br>
+                    <strong>Cấu Trúc Thư Mục:</strong><br>
+                    math-learning-app/<br>
+                    ├── index.html<br>
+                    ├── assets/ ← Đặt file ở đây<br>
+                    │   ├── lesson1.pdf<br>
+                    │   └── lesson2.pptx
+                </div>
+
+                <h3 style="color: #667eea; margin-top: 20px; margin-bottom: 10px;">🎯 Các Loại File Hỗ Trợ</h3>
+                <div class="grid">
+                    <div class="card">
+                        <div class="card-title">📕 PDF</div>
+                        <div class="card-desc">.pdf - Tài liệu chuẩn</div>
+                        <div class="example" style="margin: 10px 0 0 0; padding: 8px;">lesson1.pdf</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">📘 Word</div>
+                        <div class="card-desc">.docx, .doc</div>
+                        <div class="example" style="margin: 10px 0 0 0; padding: 8px;">document.docx</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">📗 PowerPoint</div>
+                        <div class="card-desc">.pptx, .ppt</div>
+                        <div class="example" style="margin: 10px 0 0 0; padding: 8px;">slide.pptx</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <hr style="margin: 30px 0; border: none; border-top: 2px solid #ddd;">
+        <p style="text-align: center; color: #999; margin-top: 20px;">
+            <strong>💡 Mẹo:</strong> Sao chép kết quả bằng nút "Sao Chép" (Ctrl+C) và dán vào ứng dụng (Ctrl+V)
+        </p>
+    </div>
+
+    <script>
+        // ===== TAB SWITCHING =====
+        function switchTab(tabName) {
+            // Hide all tabs
+            const tabs = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            // Show selected tab
+            document.getElementById(tabName).classList.add('active');
+
+            // Update buttons
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        // ===== YOUTUBE VIDEO ID =====
+        function extractVideoId() {
+            const url = document.getElementById('youtubeUrl').value;
+            let videoId = '';
+
+            // Extract from standard URL
+            const match = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([a-zA-Z0-9_-]+)/);
+            if (match && match[1]) {
+                videoId = match[1];
+            }
+
+            if (videoId) {
+                document.getElementById('videoIdResult').style.display = 'block';
+                document.getElementById('videoIdValue').textContent = videoId;
+                document.getElementById('copyVideoBtn').style.display = 'block';
+            } else {
+                document.getElementById('videoIdResult').style.display = 'none';
+                document.getElementById('copyVideoBtn').style.display = 'none';
+            }
+        }
+
+        function fillYoutubeUrl(url) {
+            document.getElementById('youtubeUrl').value = url;
+            extractVideoId();
+        }
+
+        // ===== GAME URL =====
+        function validateGameUrl() {
+            const gameUrl = document.getElementById('gameUrl').value;
+
+            if (!gameUrl) {
+                alert('❌ Vui lòng nhập URL game!');
+                return;
+            }
+
+            try {
+                new URL(gameUrl);
+                document.getElementById('gameResult').style.display = 'block';
+                document.getElementById('gameResultText').textContent = '✅ URL hợp lệ! Bạn có thể sử dụng URL này.';
+                document.getElementById('gameUrlOutput').value = gameUrl;
+            } catch (e) {
+                document.getElementById('gameResult').style.display = 'block';
+                document.getElementById('gameResultText').innerHTML = '❌ URL không hợp lệ. Vui lòng kiểm tra lại.';
+            }
+        }
+
+        function copyAndAlert(url) {
+            navigator.clipboard.writeText(url).then(() => {
+                alert('✅ Đã sao chép URL vào clipboard!\n\n' + url);
+            });
+        }
+
+        // ===== FILE PATH =====
+        function generateFilePath() {
+            const fileName = document.getElementById('fileName').value;
+
+            if (fileName) {
+                const filePath = 'assets/' + fileName;
+                document.getElementById('filePathResult').style.display = 'block';
+                document.getElementById('filePathValue').textContent = filePath;
+                document.getElementById('copyFileBtn').style.display = 'block';
+            } else {
+                document.getElementById('filePathResult').style.display = 'none';
+                document.getElementById('copyFileBtn').style.display = 'none';
+            }
+        }
+
+        // ===== COPY TO CLIPBOARD =====
+        function copyToClipboard(elementId) {
+            const element = document.getElementById(elementId);
+            const text = element.textContent || element.value;
+
+            navigator.clipboard.writeText(text).then(() => {
+                alert('✅ Đã sao chép!\n\n' + text);
+            }).catch(err => {
+                alert('❌ Lỗi khi sao chép. Vui lòng thử lại.');
+                console.error(err);
+            });
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🛠️ Công cụ trích xuất đã sẵn sàng!');
+        });
+    </script>
+</body>
+</html>

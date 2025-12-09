@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang Chủ - Toán Vui Vẻ</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #2C3E50;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            animation: bounce 1s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .title {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.95;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 25px;
+            padding: 30px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border-top: 6px solid #FF6B6B;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-icon {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            color: #FF6B6B;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .card-desc {
+            color: #666;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .card-features {
+            list-style: none;
+            margin: 15px 0;
+            font-size: 0.9rem;
+        }
+
+        .card-features li {
+            padding: 5px 0;
+            color: #555;
+        }
+
+        .card-features li:before {
+            content: "✓ ";
+            color: #4ECDC4;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #FF6B6B 0%, #FF8787 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: transform 0.3s;
+            width: 100%;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #4ECDC4 0%, #45b8b0 100%);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .btn-info {
+            background: linear-gradient(135deg, #FFB6B9 0%, #FFAAA5 100%);
+        }
+
+        .info-section {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        .info-section h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .info-section ul {
+            margin-left: 20px;
+            color: #555;
+            line-height: 2;
+        }
+
+        .info-section li {
+            margin-bottom: 10px;
+        }
+
+        .code-block {
+            background: #2C3E50;
+            color: #fff;
+            padding: 15px;
+            border-radius: 10px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+        }
+
+        .quick-links {
+            background: #f7f9fc;
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+            border-left: 5px solid #FF6B6B;
+        }
+
+        .quick-links h3 {
+            color: #FF6B6B;
+            margin-bottom: 15px;
+        }
+
+        .quick-links a {
+            display: inline-block;
+            background: white;
+            padding: 10px 15px;
+            margin: 5px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #FF6B6B;
+            font-weight: bold;
+            border: 2px solid #FF6B6B;
+            transition: all 0.3s;
+        }
+
+        .quick-links a:hover {
+            background: #FF6B6B;
+            color: white;
+        }
+
+        .footer {
+            text-align: center;
+            color: white;
+            margin-top: 40px;
+            padding: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2.5rem;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="title">🎓 Toán Vui Vẻ</div>
+            <div class="subtitle">Ứng Dụng Hỗ Trợ Học Toán Cho Trẻ Tiền Tiểu Học</div>
+        </div>
+
+        <div class="grid">
+            <div class="card">
+                <div class="card-icon">🚀</div>
+                <div class="card-title">Ứng Dụng Chính</div>
+                <div class="card-desc">Giao diện chính của ứng dụng với 3 loại đăng nhập và các tính năng đầy đủ.</div>
+                <ul class="card-features">
+                    <li>3 loại đăng nhập</li>
+                    <li>Dashboard tương tác</li>
+                    <li>Giảng dạy & học tập</li>
+                    <li>Trò chơi giáo dục</li>
+                </ul>
+                <a href="index.html" class="btn">🎮 Mở Ứng Dụng</a>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🛠️</div>
+                <div class="card-title">Công Cụ Trích Xuất</div>
+                <div class="card-desc">Công cụ hỗ trợ trích xuất Video ID YouTube, URL game, và đường dẫn file.</div>
+                <ul class="card-features">
+                    <li>Video ID extractor</li>
+                    <li>Game URL validator</li>
+                    <li>File path generator</li>
+                    <li>Copy-paste hỗ trợ</li>
+                </ul>
+                <a href="TOOLS.html" class="btn btn-secondary">⚙️ Mở Công Cụ</a>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">📖</div>
+                <div class="card-title">Hướng Dẫn Chi Tiết</div>
+                <div class="card-desc">Tài liệu hướng dẫn toàn diện với hình ảnh, ví dụ, và các mẹo hữu ích.</div>
+                <ul class="card-features">
+                    <li>Tổng quan hệ thống</li>
+                    <li>Nhúng video YouTube</li>
+                    <li>Thêm tài liệu & game</li>
+                    <li>Tuỳ chỉnh giao diện</li>
+                </ul>
+                <a href="GUIDE.html" class="btn btn-primary">📚 Xem Hướng Dẫn</a>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">⚡</div>
+                <div class="card-title">Quick Start</div>
+                <div class="card-desc">Bắt đầu nhanh chóng với các bước đơn giản và mẹo hữu ích.</div>
+                <ul class="card-features">
+                    <li>Cách chạy ứng dụng</li>
+                    <li>Đăng nhập test</li>
+                    <li>Thử các tính năng</li>
+                    <li>Khắc phục sự cố</li>
+                </ul>
+                <a href="QUICK-START.md" class="btn btn-info">⚡ Bắt Đầu Nhanh</a>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">📝</div>
+                <div class="card-title">Tài Liệu Đầy Đủ</div>
+                <div class="card-desc">Tài liệu tham khảo chi tiết bao gồm cấu trúc file, cách sử dụng, và FAQ.</div>
+                <ul class="card-features">
+                    <li>README.md</li>
+                    <li>Cấu trúc thư mục</li>
+                    <li>Mẹo & lưu ý</li>
+                    <li>Câu hỏi thường gặp</li>
+                </ul>
+                <a href="README.md" class="btn">📖 Đọc README</a>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🎯</div>
+                <div class="card-title">Bắt Đầu Từ Đây</div>
+                <div class="card-desc">Hướng dẫn chi tiết cách chạy ứng dụng lần đầu tiên.</div>
+                <ul class="card-features">
+                    <li>3 cách chạy ứng dụng</li>
+                    <li>Các bước đầu tiên</li>
+                    <li>Test tính năng</li>
+                    <li>Troubleshooting</li>
+                </ul>
+                <a href="START-HERE.md" class="btn btn-secondary">🚀 START HERE</a>
+            </div>
+        </div>
+
+        <div class="info-section">
+            <h2>✨ Tính Năng Chính</h2>
+            <ul>
+                <li><strong>3 Loại Đăng Nhập:</strong> Admin, Giáo Viên, Học Sinh (mỗi loại có chức năng riêng)</li>
+                <li><strong>Nhúng Video YouTube:</strong> Chỉ cần nhập Video ID (ví dụ: dQw4w9WgXcQ)</li>
+                <li><strong>Tài Liệu Đính Kèm:</strong> Hỗ trợ PDF, Word, PowerPoint</li>
+                <li><strong>Trò Chơi Giáo Dục:</strong> Nhúng game HTML5 từ bên ngoài</li>
+                <li><strong>Giao Diện Sinh Động:</strong> Màu sắc vui vẻ, yếu tố bo tròn, hiệu ứng animation</li>
+                <li><strong>Responsive Design:</strong> Hoạt động tốt trên mọi thiết bị</li>
+            </ul>
+        </div>
+
+        <div class="info-section">
+            <h2>🎯 Cách Bắt Đầu</h2>
+            <h3 style="color: #667eea; margin-top: 15px; margin-bottom: 10px;">Bước 1: Mở Ứng Dụng</h3>
+            <p>Nhấn vào nút <strong>"🎮 Mở Ứng Dụng"</strong> ở trên hoặc mở file <code>index.html</code> trực tiếp.</p>
+
+            <h3 style="color: #667eea; margin-top: 15px; margin-bottom: 10px;">Bước 2: Đăng Nhập</h3>
+            <ul>
+                <li><strong>Admin:</strong> Quản lý hệ thống (demo - bất kỳ username/password)</li>
+                <li><strong>Giáo Viên:</strong> Tạo bài giảng với video & tài liệu</li>
+                <li><strong>Học Sinh:</strong> Xem bài học & chơi game</li>
+            </ul>
+
+            <h3 style="color: #667eea; margin-top: 15px; margin-bottom: 10px;">Bước 3: Sử Dụng Công Cụ</h3>
+            <p>Sử dụng <strong>"Công Cụ Trích Xuất"</strong> để:</p>
+            <ul>
+                <li>Trích Video ID từ YouTube URL</li>
+                <li>Tạo đường dẫn file tài liệu</li>
+                <li>Kiểm tra URL game</li>
+            </ul>
+
+            <h3 style="color: #667eea; margin-top: 15px; margin-bottom: 10px;">Bước 4: Test Tính Năng</h3>
+            <ul>
+                <li>Tạo bài giảng (giáo viên)</li>
+                <li>Xem bài học (học sinh)</li>
+                <li>Chơi game (học sinh)</li>
+            </ul>
+        </div>
+
+        <div class="info-section">
+            <h2>📋 Danh Sách File & Thư Mục</h2>
+            <div class="code-block">
+math-learning-app/
+├── index.html              ← Ứng dụng chính
+├── TOOLS.html              ← Công cụ trích xuất
+├── GUIDE.html              ← Hướng dẫn chi tiết
+├── HOME.html               ← Trang chủ này
+│
+├── css/
+│   └── styles.css          ← CSS (giao diện sinh động)
+│
+├── js/
+│   └── app.js              ← JavaScript (logic)
+│
+├── assets/                 ← 📁 Tài liệu đính kèm
+│   ├── lesson1.pdf
+│   ├── lesson2.pptx
+│   └── lesson3.docx
+│
+├── README.md               ← Tài liệu đầy đủ
+├── QUICK-START.md          ← Quick start
+└── START-HERE.md           ← Bắt đầu từ đây
+            </div>
+        </div>
+
+        <div class="quick-links">
+            <h3>🔗 Liên Kết Nhanh</h3>
+            <a href="index.html">🎮 Ứng Dụng</a>
+            <a href="TOOLS.html">🛠️ Công Cụ</a>
+            <a href="GUIDE.html">📚 Hướng Dẫn</a>
+            <a href="README.md">📖 README</a>
+            <a href="QUICK-START.md">⚡ Quick Start</a>
+            <a href="START-HERE.md">🚀 START HERE</a>
+        </div>
+
+        <div class="info-section">
+            <h2>❓ Câu Hỏi Nhanh</h2>
+            <ul>
+                <li><strong>Q: Làm sao để nhúng video YouTube?</strong><br>
+                A: Sao chép Video ID từ URL YouTube (phần sau v=) và nhập vào ứng dụng. Dùng công cụ để trích xuất tự động.</li>
+                
+                <li><strong>Q: Tại sao tài liệu không tải được?</strong><br>
+                A: Chắc chắn file đã đặt trong thư mục <code>assets/</code> và đường dẫn viết đúng (ví dụ: assets/lesson1.pdf).</li>
+                
+                <li><strong>Q: Làm sao để thêm game?</strong><br>
+                A: Tìm game HTML5 (Scratch, Kongregate, Itch.io) và sao chép URL nhúng vào ứng dụng.</li>
+                
+                <li><strong>Q: Dữ liệu có được lưu không?</strong><br>
+                A: Hiện tại là demo, chưa kết nối database. Dữ liệu sẽ mất khi refresh trang.</li>
+                
+                <li><strong>Q: Làm sao để tuỳ chỉnh màu sắc?</strong><br>
+                A: Mở file <code>css/styles.css</code> và thay đổi mã HEX trong phần <code>:root</code>.</li>
+            </ul>
+        </div>
+
+        <div class="footer">
+            <h3 style="margin-bottom: 15px;">🎓 Toán Vui Vẻ</h3>
+            <p><strong>Ứng Dụng Hỗ Trợ Học Toán Cho Trẻ Tiền Tiểu Học</strong></p>
+            <p style="margin-top: 10px; opacity: 0.9;">
+                Phiên Bản: 1.0.0 | Trạng Thái: Demo (Chưa kết nối Database)<br>
+                Được tạo để hỗ trợ giáo viên và học sinh
+            </p>
+        </div>
+    </div>
+</body>
+</html>
